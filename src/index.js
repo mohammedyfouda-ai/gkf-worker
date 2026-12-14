@@ -40,6 +40,26 @@ function json(obj, status = 200) {
   });
 }
 
+// The newest build, so a release never needs a new app build.
+// Kept in KV (key "latest") so bumping it is one API call, not a deploy; the
+// fallback below is only used when the binding or the key is missing.
+async function versionManifest(env) {
+  const fallback = {
+    code: 41,
+    name: '4.1',
+    url: 'https://github.com/mohammedyfouda-ai/gkf-app/releases/download/v4.1/gay-fe-kam-v4.1.apk',
+    note: 'التحديث بقى من جوه اللعبة',
+    size: 0,
+  };
+  try {
+    if (env.VERSIONS) {
+      const v = await env.VERSIONS.get('latest', 'json');
+      if (v && typeof v.code === 'number') return v;
+    }
+  } catch (_) {}
+  return fallback;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -48,6 +68,17 @@ export default {
     if (path === '/healthz') {
       return new Response('ok', {
         headers: { 'content-type': 'text/plain; charset=utf-8' },
+      });
+    }
+
+    if (path === '/version' || path === '/version.json') {
+      const body = await versionManifest(env);
+      return new Response(JSON.stringify(body), {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+          'access-control-allow-origin': '*',
+        },
       });
     }
 

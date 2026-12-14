@@ -14,3 +14,8 @@ class_name = "Room"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Room"]
+
+# the newest build the app should offer (key "latest"), so a release needs no deploy
+[[kv_namespaces]]
+binding = "VERSIONS"
+id = "0b96c3694c994a4ea144dfb4e0f4356b"
