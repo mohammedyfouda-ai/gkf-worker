@@ -1,0 +1,13 @@
+{
+  "name": "gkf-relay-worker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "relay for online play in gay fe kam",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+# جاي في كام — relay on Cloudflare Workers (free plan, no card).
+# One Durable Object per room. SQLite-backed, which is what the free plan needs.
+name = "gkf-relay"
+main = "src/index.js"
+compatibility_date = "2025-04-07"
+
+[observability]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
